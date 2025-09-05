@@ -1,0 +1,427 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        176
+      ],
+      "id": "6930e3e4-e110-4334-a3ce-54adcd22f250",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1aTtiE4Z47wyD_xEj5dwckzhL1ZMY-ceR1SLh-5STe2M",
+          "mode": "list",
+          "cachedResultName": "IncidentHistory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aTtiE4Z47wyD_xEj5dwckzhL1ZMY-ceR1SLh-5STe2M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 251485476,
+          "mode": "list",
+          "cachedResultName": "Raw",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aTtiE4Z47wyD_xEj5dwckzhL1ZMY-ceR1SLh-5STe2M/edit#gid=251485476"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        208
+      ],
+      "id": "fbe49eb1-000c-4aae-a56f-3593e0642ab6",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "hOePuT4DItSAR6Qs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$json[\"description\"]}}\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a text cleaner.\n\nTask:\n- Input will be text from the column \"description\".\n- Remove all special characters (anything that is not a letter, number, or space).\n- Remove common English prepositions (on, in, at, by, with, about, against, between, into, through, during, before, after, above, below, to, from, up, down, of, off, over, under).\n- Keep the text clean, with single spaces only.\n\nRules:\n- Do not explain.\n- Do not add notes.\n- Do not output anything except JSON.\n\nOutput format (must follow exactly):\n{\n  \"description\": \"the cleaned sentence here\"\n}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        128
+      ],
+      "id": "787752e7-62e1-42c8-8e44-c7b69eb8c4ad",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1aTtiE4Z47wyD_xEj5dwckzhL1ZMY-ceR1SLh-5STe2M",
+          "mode": "list",
+          "cachedResultName": "IncidentHistory",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aTtiE4Z47wyD_xEj5dwckzhL1ZMY-ceR1SLh-5STe2M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 567111797,
+          "mode": "list",
+          "cachedResultName": "Processed",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aTtiE4Z47wyD_xEj5dwckzhL1ZMY-ceR1SLh-5STe2M/edit#gid=567111797"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Get row(s) in sheet').item.json.id }}",
+            "title": "={{ $('Get row(s) in sheet').item.json.title }}",
+            "description_cleaned": "={{ $json.output }}",
+            "resolution": "={{ $('Get row(s) in sheet').item.json.resolution }}",
+            "env": "={{ $('Get row(s) in sheet').item.json.env }}",
+            "service": "={{ $('Get row(s) in sheet').item.json.service }}",
+            "tags": "={{ $('Get row(s) in sheet').item.json.tags }}",
+            "created_at": "={{ $('Get row(s) in sheet').item.json.created_at }}",
+            "output": "abc"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description_cleaned",
+              "displayName": "description_cleaned",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resolution",
+              "displayName": "resolution",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "env",
+              "displayName": "env",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tags",
+              "displayName": "tags",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output",
+              "displayName": "output",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1632,
+        256
+      ],
+      "id": "8c62f361-0780-4e32-a72b-8c3df4800891",
+      "name": "Append row in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "hOePuT4DItSAR6Qs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        288,
+        336
+      ],
+      "id": "1cc3293e-4ad3-4e25-b40e-bc0b3d42f907",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "His9jsuAToHDEae2",
+          "name": "Google Gemini(PaLM) Api account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You will receive input in JSON format.\nExtract only the values and return them as plain text without curly brackets, quotes, or field names.\n\nExample:\nInput: {\"description\":\"Incident involving API gateway 502 bad gateway error prod environment\"}\nOutput: Incident involving API gateway 502 bad gateway error prod environment\n\nInput: {\"id\":\"NC-1015\",\"description\":\"Incident involving user login failure QA environment\",\"status\":\"open\"}\nOutput: NC-1015, Incident involving user login failure QA environment, open\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        144
+      ],
+      "id": "7a323c8c-58f1-4d3f-b189-5aad8f87c49e",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        608,
+        352
+      ],
+      "id": "8ce94005-c286-4981-808d-8d76d93ce183",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "His9jsuAToHDEae2",
+          "name": "Google Gemini(PaLM) Api account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $input.first().json.output || \"\";\nconst numChunks = 10;\n\nfunction splitIntoChunks(str, n) {\n  if (!str) return [];\n  const len = str.length;\n  const chunkSize = Math.ceil(len / n);\n  const chunks = [];\n  for (let i = 0; i < n; i++) {\n    const start = i * chunkSize;\n    const end = Math.min(start + chunkSize, len);\n    if (start >= len) break;\n    chunks.push(str.slice(start, end).trim());\n  }\n  return chunks;\n}\n\nconst chunks = splitIntoChunks(text, numChunks);\n\nreturn chunks.map((chunk, idx) => ({\n  json: {\n    segment_id: idx,\n    segment_text: chunk\n  }\n}));\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        944,
+        128
+      ],
+      "id": "cc4c59f5-04db-4d1e-ae76-c85e2ff03cfb",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1152,
+        128
+      ],
+      "id": "94d9fb39-8cba-4d75-8c0d-709c57b24acf",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1360,
+        128
+      ],
+      "id": "a6d77dea-4354-4103-b7cd-895d504684a7",
+      "name": "Insert or update rows in a table"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Insert or update rows in a table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert or update rows in a table": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "33858211-c8b0-412f-92d8-b1f165f65162",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "663c1dbadafaff04fb3ee8e9cf37a90ca08dcf0c55eb05fecb7d9922a46e98c4"
+  },
+  "id": "t5ECZNi3LhTSoZPY",
+  "tags": []
+}
